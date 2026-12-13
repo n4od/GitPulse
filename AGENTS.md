@@ -63,13 +63,13 @@ names the crate, the advisory and the fix.
 
 ## Read before changing behaviour
 
-- `ARCHITECTURE.md` — the ADRs, with the alternatives that were rejected. ADR-020
+- `docs/ARCHITECTURE.md` — the ADRs, with the alternatives that were rejected. ADR-020
   (one active account) and ADR-021 (why webhooks were removed) define the current
   shape.
-- `VERIFICATION.md` — the honesty ledger: measured, mocked, unproven. **Update it
+- `docs/VERIFICATION.md` — the honesty ledger: measured, mocked, unproven. **Update it
   when you verify or remove something.** It is the reason the project's claims are
   worth reading.
-- `ROADMAP.md`, `CHANGELOG.md`, `RELEASING.md` — plan, history, release procedure.
+- `ROADMAP.md`, `CHANGELOG.md`, `docs/RELEASING.md` — plan, history, release procedure.
 
 ## Releases
 

@@ -56,7 +56,7 @@ came back as `0.8.4`. Confirmed on disk afterwards: the binary and the uninstall
 entry both read `0.8.4`, and the log records `starting version="0.8.4"`.
 
 That closes the last part of the install path that was only unit-tested.
-[`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md)
+[`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md)
 now records it as verified rather than assumed.
 
 ## What this does not change

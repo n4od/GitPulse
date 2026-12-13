@@ -33,7 +33,7 @@ account's repositories could still be on screen. That is fixed here.
 
 - **The builds are still unsigned.** Windows SmartScreen and macOS Gatekeeper ask for confirmation on first launch; right-click → **Open** on macOS, or _More info → Run anyway_ on Windows.
 - **There is still no auto-update.** The updater plugin is not installed, so upgrading means downloading the new build.
-- **Still unproven**: a real webhook delivery from GitHub, the notification click deep-link, and runtime behaviour on macOS and Linux — CI builds and tests both platforms, but nobody has launched the app on either. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md) tracks which claims are measured and which are not.
+- **Still unproven**: a real webhook delivery from GitHub, the notification click deep-link, and runtime behaviour on macOS and Linux — CI builds and tests both platforms, but nobody has launched the app on either. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md) tracks which claims are measured and which are not.
 
 ---
 

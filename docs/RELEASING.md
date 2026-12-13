@@ -4,8 +4,8 @@ How a version tag becomes installers people can download. Read this before
 pushing a tag — a tag is not a label, it starts a build that creates a public
 draft release.
 
-**Companion documents:** [ROADMAP.md](./ROADMAP.md) (what is planned) ·
-[CHANGELOG.md](./CHANGELOG.md) (what shipped) ·
+**Companion documents:** [ROADMAP.md](../ROADMAP.md) (what is planned) ·
+[CHANGELOG.md](../CHANGELOG.md) (what shipped) ·
 [VERIFICATION.md](./VERIFICATION.md) (what is proven).
 
 ---
@@ -205,7 +205,7 @@ that the builds are unsigned. See [Why not v1.0.0](#why-not-v100).
    `[Unreleased]` heading.
 
    The notes that go into the GitHub release live in
-   [`docs/release_notes/`](./docs/release_notes) — one file per tag, named after
+   [`docs/release_notes/`](./release_notes) — one file per tag, named after
    it. The workflow creates the release with a placeholder body, so the notes are
    pasted (or patched) in when the draft is published.
 

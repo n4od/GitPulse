@@ -234,7 +234,7 @@ _Nothing yet._
   when you say so. The check is one small request for a manifest; nothing is
   downloaded until you press Install, and nothing is installed unless it matches
   the signature. Settings shows the running version, the check can be turned off,
-  and the palette gained "Check for updates". (`M12-02`, [ADR-022](./ARCHITECTURE.md#adr-022--check-for-a-release-at-launch-and-install-only-when-asked))
+  and the palette gained "Check for updates". (`M12-02`, [ADR-022](./docs/ARCHITECTURE.md#adr-022--check-for-a-release-at-launch-and-install-only-when-asked))
 - **A signed update channel, which is not the same thing as code signing.** The
   release workflow now signs every updater artifact with a minisign key and
   publishes the `latest.json` the app reads. The installers stay unsigned, so
@@ -261,7 +261,7 @@ _Nothing yet._
 
   It was verified working first: a real GitHub delivery over an `ngrok` tunnel,
   signature checked, refresh queued. That verification is what argued for
-  removing it — see [ADR-021](./ARCHITECTURE.md#adr-021--remove-the-webhook-subsystem):
+  removing it — see [ADR-021](./docs/ARCHITECTURE.md#adr-021--remove-the-webhook-subsystem):
 
   - the **relay** transport could never verify a signature, because `smee.io`
     re-encodes the body and the signed bytes are gone by the time we see them;
@@ -358,7 +358,7 @@ The shape is one **active** account, not several at once. Polling every account
 simultaneously is a different product: a merged dashboard where `acme/api` could
 be two different repositories, notifications that cannot say whose build failed,
 and a webhook listener whose signing secret is per account on a single port. The
-decision, and the alternatives rejected, is [ADR-020](./ARCHITECTURE.md).
+decision, and the alternatives rejected, is [ADR-020](./docs/ARCHITECTURE.md).
 
 ### Changed
 

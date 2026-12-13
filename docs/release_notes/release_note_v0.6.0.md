@@ -13,7 +13,7 @@ simultaneously is a different product. The dashboard would have to disambiguate
 `acme/api` belonging to two accounts, a notification could not say _whose_ build
 failed, and the webhook listener is one socket on one port while the signing
 secret is per account. The reasoning, and what was rejected, is recorded as
-[ADR-020](https://github.com/n4od/GitPulse/blob/main/ARCHITECTURE.md#adr-020--one-active-account-and-one-database-file-per-account).
+[ADR-020](https://github.com/n4od/GitPulse/blob/main/docs/ARCHITECTURE.md#adr-020--one-active-account-and-one-database-file-per-account).
 
 - **Switching is instant.** Every account's tokens were stored when it signed in, so a switch is a keychain read rather than a round trip. Tokens that need renewing are renewed for the account you are switching _to_, and only that one.
 - **Add another account** from **Settings → Accounts**. It runs the normal sign-in flow and leaves the account you are already in untouched.
@@ -50,7 +50,7 @@ failure is still reported as one.
 
 - **The builds are still unsigned.** Windows SmartScreen and macOS Gatekeeper ask for confirmation on first launch; right-click → **Open** on macOS, or _More info → Run anyway_ on Windows.
 - **There is still no auto-update.** Upgrading means downloading the new build.
-- **Still unproven**: a real webhook delivery from GitHub, the notification click deep-link, and runtime behaviour on macOS and Linux — CI builds and tests both, but nobody has launched the app on either. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md) records exactly which claims are measured and which are not.
+- **Still unproven**: a real webhook delivery from GitHub, the notification click deep-link, and runtime behaviour on macOS and Linux — CI builds and tests both, but nobody has launched the app on either. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md) records exactly which claims are measured and which are not.
 
 ---
 

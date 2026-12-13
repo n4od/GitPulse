@@ -14,7 +14,7 @@
   ./scripts/idle-cpu.ps1 -Minutes 10 -MaxPercent 1.0
 
 .NOTES
-  Not yet executed: it needs a real signed-in profile. See VERIFICATION.md.
+  Not yet executed: it needs a real signed-in profile. See docs/VERIFICATION.md.
 #>
 param(
     [int]$Minutes = 10,

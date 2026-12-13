@@ -171,7 +171,7 @@ jobs:
           # Declaring one *empty* is not the same as leaving it unset: an empty
           # APPLE_CERTIFICATE made Tauri attempt `security import` on a blank
           # PKCS#12 and fail every macOS bundle. Those are a separate, paid,
-          # still-not-configured concern - see RELEASING.md, "Adding code
+          # still-not-configured concern - see docs/RELEASING.md, "Adding code
           # signing". If the key was generated without a password, delete the
           # PASSWORD line rather than leaving it empty.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}

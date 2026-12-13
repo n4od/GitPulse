@@ -49,7 +49,7 @@ menu gets all of that for free, since it is the same primitive.
 
 - **Nothing about polling, storage or authentication.** This is a change of place, not of behaviour.
 - **The builds are still unsigned**, and there is still no auto-update.
-- **Still unproven**: a real webhook delivery from GitHub, the notification click deep-link, and runtime behaviour on macOS and Linux. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md) records exactly which claims are measured and which are not.
+- **Still unproven**: a real webhook delivery from GitHub, the notification click deep-link, and runtime behaviour on macOS and Linux. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md) records exactly which claims are measured and which are not.
 
 ---
 

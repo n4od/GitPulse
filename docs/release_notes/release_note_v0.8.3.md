@@ -57,7 +57,7 @@ this code. The bar appears the next time you update — from `0.8.3` onwards.
 ## What was _not_ verified
 
 **No live download has been watched.** That is recorded in
-[`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md)
+[`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md)
 rather than glossed over: the bar, the stages and the byte counts are unit-tested,
 and nothing has yet observed them against a real transfer, because it cannot be
 observed until a release containing it is itself being updated.

@@ -51,7 +51,7 @@ README says everything stays on your machine; now that is literally true.
 
 - **Polling, storage, authentication and the account switcher are untouched.**
 - **The builds are still unsigned**, and there is still no auto-update.
-- **Still unproven**: the notification click deep-link, the Windows taskbar overlay icon on a real taskbar, the settings/palette accessibility audit, and runtime behaviour on macOS and Linux. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md) records exactly which claims are measured and which are not — including the webhook delivery that was verified before this release removed it.
+- **Still unproven**: the notification click deep-link, the Windows taskbar overlay icon on a real taskbar, the settings/palette accessibility audit, and runtime behaviour on macOS and Linux. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md) records exactly which claims are measured and which are not — including the webhook delivery that was verified before this release removed it.
 
 ---
 

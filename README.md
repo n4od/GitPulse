@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/banner.png" alt="GitPulse — GitHub Actions, watched locally" width="100%">
+  <img src="./docs/assets/banner.png" alt="GitPulse — GitHub Actions, watched locally" width="100%">
 </p>
 
 # GitPulse
@@ -24,7 +24,7 @@ your machine.
 
 > **Installable builds for Windows, macOS and Linux.** They are unsigned, so the
 > OS asks for confirmation on first launch. What is measured and what is not
-> lives in [`VERIFICATION.md`](./VERIFICATION.md).
+> lives in [`VERIFICATION.md`](./docs/VERIFICATION.md).
 
 ## Download
 
@@ -47,12 +47,12 @@ Each release also publishes `SHA256SUMS.txt`.
 
 > **Unsigned builds.** Windows SmartScreen shows _More info → Run anyway_;
 > macOS Gatekeeper needs right-click → **Open** the first time. There is no
-> code-signing certificate behind these releases — [`RELEASING.md`](./RELEASING.md)
+> code-signing certificate behind these releases — [`RELEASING.md`](./docs/RELEASING.md)
 > explains why and what signing would take.
 
 ## Screenshot
 
-![GitPulse dashboard showing twelve repositories with passing, failing and running builds](./docs/app-dashboard.png)
+![GitPulse dashboard showing twelve repositories with passing, failing and running builds](./docs/assets/app-dashboard.png)
 
 ## Requirements
 
@@ -104,11 +104,12 @@ src/              React application
 src/lib/ipc.ts    the only bridge to Rust
 src-tauri/        Rust core (commands, auth, db, github, poller, native)
 src-tauri/migrations/   SQLite migrations
-ARCHITECTURE.md   decisions, threat model, module map
-ROADMAP.md        milestones and task IDs
-CHANGELOG.md      what shipped
-VERIFICATION.md   what is proven, and what is not
-RELEASING.md      how a tag becomes installers
+docs/                   reference docs, release notes and brand assets
+docs/ARCHITECTURE.md    decisions, threat model, module map
+ROADMAP.md              milestones and task IDs
+docs/VERIFICATION.md    what is proven, and what is not
+docs/RELEASING.md       how a tag becomes installers
+CHANGELOG.md            what shipped
 ```
 
 ## GitHub authentication

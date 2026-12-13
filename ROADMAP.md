@@ -329,7 +329,7 @@ but has only been exercised against mocks.
 
 > **This milestone no longer exists in the code.** The module, its tests, the
 > panel, the commands and the `webhook_deliveries` table were removed — see
-> [ADR-021](./ARCHITECTURE.md#adr-021--remove-the-webhook-subsystem). The tasks
+> [ADR-021](./docs/ARCHITECTURE.md#adr-021--remove-the-webhook-subsystem). The tasks
 > below are kept as the record of what was built and measured, not as a
 > description of the application.
 
@@ -429,7 +429,7 @@ launch does not spawn a process" is configured but untested.
 - [x] `M11-06` Security pass complete: no token-shaped strings outside tests, exactly one command returns a secret, CSP and capabilities reviewed, `npm audit` clean, redaction unit-tested.
 - [x] `M11-07` Dependency audit wired into CI (`npm audit --audit-level=high` and `rustsec/audit-check`). **Not executable here**: the advisory database is fetched over git, which this machine cannot reach.
 
-**The milestone's real output is [`VERIFICATION.md`](./VERIFICATION.md).** It
+**The milestone's real output is [`VERIFICATION.md`](./docs/VERIFICATION.md).** It
 classifies every claim in this repository as verified with evidence, verified
 only against a mock, or not verified at all — including the four gaps that
 cannot be closed without a GitHub client id, a second platform, or a remote.
@@ -455,8 +455,8 @@ dropped.
 - [x] `M12-03` Signing is not configured, so releases are **unsigned** — installers are produced, but macOS Gatekeeper and Windows SmartScreen will warn. The secrets and the exact `env:` block to add are in `RELEASING.md`; none is committed. Declaring a signing variable _empty_ is not the same as leaving it unset: an empty `APPLE_CERTIFICATE` made Tauri import a blank certificate and fail the whole macOS bundle.
 - [x] `M12-04` `ARCHITECTURE.md`: 18 ADRs, threat model, module map
 - [x] `M12-05` README: registration, tunnel trade-offs, troubleshooting, and why smee.io does not work
-- [x] `M12-05b` [`RELEASING.md`](./RELEASING.md): how a tag becomes installers, every signing secret and where it comes from, the unsigned-build caveat, and the secret-free path a release takes today
-- [x] `M12-06` Acceptance walkthrough recorded in [`VERIFICATION.md`](./VERIFICATION.md): 3 verified, 5 partial, 1 not met, 1 with documented exceptions
+- [x] `M12-05b` [`RELEASING.md`](./docs/RELEASING.md): how a tag becomes installers, every signing secret and where it comes from, the unsigned-build caveat, and the secret-free path a release takes today
+- [x] `M12-06` Acceptance walkthrough recorded in [`VERIFICATION.md`](./docs/VERIFICATION.md): 3 verified, 5 partial, 1 not met, 1 with documented exceptions
 - [ ] `M12-07` Tag `v1.0.0` — **not done, and not scheduled.** The milestone's own exit criterion is signed installers produced and verified on three operating systems. Auto-update landed in `0.8.0`; code signing has not, and it needs paid certificates nobody has bought. `v0.5.0` was cut instead, unsigned, and the `0.x` line continued.
 
 **What this milestone actually delivers:** a release pipeline that runs. The
@@ -476,7 +476,7 @@ the same story: none of it was findable without running the pipeline for real.
 Tagging `v1.0.0` here would assert that three operating systems produce signed,
 working installers with auto-update. They do not, and this file has spent a whole
 project arguing that unearned claims are the expensive kind. The credential-free
-release that _does_ work is documented in [`RELEASING.md`](./RELEASING.md).
+release that _does_ work is documented in [`RELEASING.md`](./docs/RELEASING.md).
 
 ---
 
@@ -486,7 +486,7 @@ release that _does_ work is documented in [`RELEASING.md`](./RELEASING.md).
 without re-authenticating.
 
 **Four design decisions to settle in an ADR before any code — settled by
-[ADR-020](./ARCHITECTURE.md#adr-020--one-active-account-and-one-database-file-per-account):**
+[ADR-020](./docs/ARCHITECTURE.md#adr-020--one-active-account-and-one-database-file-per-account):**
 
 | Question                            | Decision                                                                                           | Why                                                                                                                                                                    |
 | :---------------------------------- | :------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -495,7 +495,7 @@ without re-authenticating.
 | Keychain layout                     | Per-account keys, plus an index of known logins and an active pointer.                             | The three keys are fixed strings today (`github-access-token`, …), so there is one session by construction.                                                            |
 | Signing out of one account          | Removes only that account's tokens and data.                                                       | Otherwise "sign out" is ambiguous and the other account breaks.                                                                                                        |
 
-- [x] `M13-01` ADR: the four decisions above, written down before implementation — **done**, as [ADR-020](./ARCHITECTURE.md#adr-020--one-active-account-and-one-database-file-per-account). It adds the consequences the table has no room for: `meta.account_login` becomes a cross-check rather than the record of ownership, the login in the filename is lowercased, and the database can no longer be opened before the session is known. That last point turned out to be free: the handle swaps its connection, so nothing holding a `Db` is rebuilt — see `M13-03`.
+- [x] `M13-01` ADR: the four decisions above, written down before implementation — **done**, as [ADR-020](./docs/ARCHITECTURE.md#adr-020--one-active-account-and-one-database-file-per-account). It adds the consequences the table has no room for: `meta.account_login` becomes a cross-check rather than the record of ownership, the login in the filename is lowercased, and the database can no longer be opened before the session is known. That last point turned out to be free: the handle swaps its connection, so nothing holding a `Db` is rebuilt — see `M13-03`.
 - [x] `M13-02` `TokenStore` keyed per account, with an index of known logins and an active pointer — **done**: the keys are `github-<kind>:<login>`, alongside `github-accounts` and `github-active-account`. A keychain written before accounts existed is adopted on the first read rather than making anyone sign in again, and the naming, the write ordering and the bookkeeping live once, over a `Vault` the keychain and the test double both implement.
 - [x] `M13-03` `Db` opened per account; `meta.account_login` and `purge_account_data` (added for `0.5.5`) are the seam this extends — **done**: the cache is `gitpulse-<login>.db`, and opening the file is what claims it, so `meta.account_login` is now a cross-check rather than the record. A database written by `0.5.6` or earlier is filed under the owner recorded inside it, after a WAL checkpoint so its un-checkpointed writes move with it. The handle swaps its connection, so nothing holding a `Db` needs rebuilding.
 - [x] `M13-04` `TokenManager`: many sessions, one active; refresh only the active one — **done, with one deliberate deviation**: the manager holds the _active_ account's session and loads another on demand (`activate`), rather than holding every account's session at once. Every account's tokens are already in the keychain, so a switch costs a read rather than a device flow — and holding them all in memory would give the database, the poller, the tray and the dashboard a second answer to "which account is this row's?", which is the confusion one-active-account exists to prevent.

@@ -28,7 +28,7 @@ No application code changed in this release. It is about getting the download ri
 
 - **The application is identical to v0.5.1** apart from its version string. If you already run v0.5.1, there is no functional reason to reinstall.
 - **The builds are still unsigned.** Windows SmartScreen and macOS Gatekeeper ask for confirmation on first launch; right-click → **Open** on macOS, or _More info → Run anyway_ on Windows.
-- **Still unproven**: a real webhook delivery from GitHub, and runtime behaviour on macOS and Linux. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/VERIFICATION.md) tracks which claims are measured and which are not.
+- **Still unproven**: a real webhook delivery from GitHub, and runtime behaviour on macOS and Linux. [`VERIFICATION.md`](https://github.com/n4od/GitPulse/blob/main/docs/VERIFICATION.md) tracks which claims are measured and which are not.
 
 ---
 

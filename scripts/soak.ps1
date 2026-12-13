@@ -16,7 +16,7 @@
 
 .NOTES
   Not yet executed: it needs a real GitHub token to produce a representative
-  load. See VERIFICATION.md.
+  load. See docs/VERIFICATION.md.
 #>
 param(
     [int]$Hours = 8,
