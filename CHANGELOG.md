@@ -13,7 +13,12 @@ Every entry should be traceable to a roadmap task ID (`M2-05`, etc.) where one e
 
 ## [Unreleased]
 
-_Nothing yet._
+### Removed
+
+- **The dependency audit CI job.** It ran `npm audit --audit-level=high` and a
+  `cargo audit` wrapper on every push and every PR. Because it reads a live
+  advisory database, it could go red with no change to the tree, so it was
+  removed. Run `npm audit` or `cargo audit` by hand when you want that signal.
 
 ---
 

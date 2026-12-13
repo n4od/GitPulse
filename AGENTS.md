@@ -36,10 +36,10 @@ npm.cmd run lint
 npm.cmd run test
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same across three OSes plus a dependency
-audit. **That audit reads the live advisory database**, so it can go red with
-nobody having changed a dependency — that is not a broken tree, and the log now
-names the crate, the advisory and the fix.
+CI (`.github/workflows/ci.yml`) runs the same across three OSes. There is no
+dependency audit: it was removed because it reads a live advisory database and
+could go red with no change to the tree. Run `npm audit` or `cargo audit` by
+hand when you want that signal.
 
 ## Load-bearing, easy to break
 
